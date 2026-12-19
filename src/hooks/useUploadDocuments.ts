@@ -1,8 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import axios from 'axios';
 
-const DOCUMENTS_ENDPOINT =
-  'http://upndj3acvv.execute-api.localhost.localstack.cloud:4566/local/documents';
+const DOCUMENTS_ENDPOINT = `${import.meta.env.VITE_API_URL}/documents`;
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
