@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { useUploadDocuments } from "./hooks/useUploadDocuments";
 
-import "./App.css";
+import "./globals.css";
 import UploadIcon from "./components/UploadIcon";
 import { UploadArea } from "./components/UploadArea";
 import { UploadButton } from "./components/UploadButton";
 import { formatMapper, type Format } from "./helpers";
 import { CloseButton } from "./components/CloseButton";
 import prettyBytes from "pretty-bytes";
+import { GitHubIcon } from "./components/GitHubIcon";
 
 type SelectedFileUploadProps = {
 	format: Format;
@@ -46,7 +47,7 @@ export default function App() {
 	console.log("🚀 ~ Home ~ filesToUpload:", filesToUpload);
 
 	async function uploadButtonOnClick() {
-		const response = await mutateAsync();
+		const response = await mutateAsync(filesToUpload);
 
 		console.log("🚀 ~ uploadButtonOnClick ~ response:", response);
 	}
@@ -104,15 +105,10 @@ export default function App() {
 			</main>
 
 			<footer className="bg-gray-900 w-full h-20 flex">
-				<div className="content-container flex-1 flex mx-auto">
-					<div className="flex justify-between flex-1 items-center text-white">
-						<div>© 2026 Document Upload</div>
-
-						<ul className="flex gap-x-2">
-							<li>GitHub</li>
-							<li>-</li>
-							<li>About</li>
-						</ul>
+				<div className="content-container flex-1 flex justify-between items-center mx-auto text-white">
+					<div>© 2026 Document Upload</div>
+					<div className="flex items-center gap-x-2">
+						<GitHubIcon /> GitHub
 					</div>
 				</div>
 			</footer>
