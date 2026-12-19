@@ -1,117 +1,115 @@
-import { useState } from "react";
-import { useUploadDocuments } from "./hooks/useUploadDocuments";
-
-import "./globals.css";
-import UploadIcon from "./components/UploadIcon";
-import { UploadArea } from "./components/UploadArea";
-import { UploadButton } from "./components/UploadButton";
-import { formatMapper, type Format } from "./helpers";
-import { CloseButton } from "./components/CloseButton";
-import prettyBytes from "pretty-bytes";
-import { GitHubIcon } from "./components/GitHubIcon";
+import { useState } from 'react';
+import { useUploadDocuments } from './hooks/useUploadDocuments';
+import UploadIcon from './components/UploadIcon';
+import { UploadArea } from './components/UploadArea';
+import { UploadButton } from './components/UploadButton';
+import { formatMapper, type Format } from './helpers';
+import { CloseButton } from './components/CloseButton';
+import prettyBytes from 'pretty-bytes';
+import { GitHubIcon } from './components/GitHubIcon';
 
 type SelectedFileUploadProps = {
-	format: Format;
-	filename: string;
-	filesize: number;
-	onRemove: () => void;
+  format: Format;
+  filename: string;
+  filesize: number;
+  onRemove: () => void;
 };
 
 function SelectedFileUpload({
-	format,
-	filename,
-	filesize,
+  format,
+  filename,
+  filesize,
 }: SelectedFileUploadProps) {
-	return (
-		<div className="flex justify-between">
-			<div className="flex gap-x-3 items-center">
-				<div className="font-semibold"> {formatMapper(format)}</div>
-				<div className="max-w-[500px] truncate text-sm"> {filename}</div>
-			</div>
+  return (
+    <div className="flex justify-between">
+      <div className="flex items-center gap-x-3">
+        <div className="font-semibold"> {formatMapper(format)}</div>
+        <div className="max-w-[125] truncate text-sm"> {filename}</div>
+      </div>
 
-			<div className="flex gap-x-3 items-center">
-				<div> {prettyBytes(filesize)}</div>
-				<div>
-					<CloseButton />
-				</div>
-			</div>
-		</div>
-	);
+      <div className="flex items-center gap-x-3">
+        <div> {prettyBytes(filesize)}</div>
+        <div>
+          <CloseButton />
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export default function App() {
-	const [filesToUpload, setFilesToUpload] = useState<File[]>([]);
+  const [filesToUpload, setFilesToUpload] = useState<File[]>([]);
 
-	const { mutateAsync } = useUploadDocuments();
+  const { mutateAsync } = useUploadDocuments();
 
-	console.log("🚀 ~ Home ~ filesToUpload:", filesToUpload);
+  console.log('🚀 ~ Home ~ filesToUpload:', filesToUpload);
 
-	async function uploadButtonOnClick() {
-		const response = await mutateAsync(filesToUpload);
+  async function uploadButtonOnClick() {
+    const response = await mutateAsync(filesToUpload);
 
-		console.log("🚀 ~ uploadButtonOnClick ~ response:", response);
-	}
+    console.log('🚀 ~ uploadButtonOnClick ~ response:', response);
+  }
 
-	return (
-		<div className="flex flex-col flex-1 w-full mx-auto">
-			<header className="h-32 w-full">
-				<div className="flex items-center gap-x-4 mx-auto content-container pt-12">
-					<UploadIcon />
-					<h1 className="text-3xl">Document Uploader</h1>
-				</div>
-			</header>
+  return (
+    <div className="mx-auto flex w-full flex-1 flex-col">
+      <header className="h-32 w-full">
+        <div className="mx-auto flex content-container items-center gap-x-4 pt-12">
+          <UploadIcon />
+          <h1 className="text-3xl">Document Uploader</h1>
+        </div>
+      </header>
 
-			<main className="flex flex-1 w-full flex-col items-center justify-between mx-auto px-16 bg-gray-100">
-				<div className="content-container">
-					<UploadArea
-						className="mt-10"
-						onSelectHandler={(newFiles) => {
-							setFilesToUpload((existingFiles) => [
-								...existingFiles,
-								...newFiles,
-							]);
-						}}
-					/>
+      <main className="mx-auto flex w-full flex-1 flex-col items-center justify-between bg-gray-100 px-16">
+        <div className="content-container">
+          <UploadArea
+            className="mt-10"
+            onSelectHandler={(newFiles) => {
+              setFilesToUpload((existingFiles) => [
+                ...existingFiles,
+                ...newFiles,
+              ]);
+            }}
+          />
 
-					{filesToUpload.length > 0 && (
-						<>
-							<div className="mt-10 p-2 rounded-sm bg-white">
-								<div className="font-semibold mb-5">
-									Selected files ({filesToUpload.length})
-								</div>
+          {filesToUpload.length > 0 && (
+            <>
+              <div className="mt-10 rounded-sm bg-white p-2">
+                <div className="mb-5 font-semibold">
+                  Selected files ({filesToUpload.length})
+                </div>
 
-								{filesToUpload.map((file) => {
-									return (
-										<SelectedFileUpload
-											key={file.name}
-											format={file.type as Format}
-											filename={file.name}
-											filesize={file.size}
-											onRemove={() => {}}
-										/>
-									);
-								})}
-							</div>
+                {filesToUpload.map((file) => {
+                  return (
+                    <SelectedFileUpload
+                      key={file.name}
+                      format={file.type as Format}
+                      filename={file.name}
+                      filesize={file.size}
+                      onRemove={() => {}}
+                    />
+                  );
+                })}
+              </div>
 
-							<div className="mt-5 flex justify-center">
-								<UploadButton
-									disabled={filesToUpload.length === 0}
-									onClick={uploadButtonOnClick}
-								/>
-							</div>
-						</>
-					)}
-				</div>
-			</main>
+              <div className="mt-5 flex justify-center">
+                <UploadButton
+                  disabled={filesToUpload.length === 0}
+                  onClick={uploadButtonOnClick}
+                />
+              </div>
+            </>
+          )}
+        </div>
+      </main>
 
-			<footer className="bg-gray-900 w-full h-20 flex">
-				<div className="content-container flex-1 flex justify-between items-center mx-auto text-white">
-					<div>© 2026 Document Upload</div>
-					<div className="flex items-center gap-x-2">
-						<GitHubIcon /> GitHub
-					</div>
-				</div>
-			</footer>
-		</div>
-	);
+      <footer className="flex h-20 w-full bg-gray-900">
+        <div className="mx-auto flex content-container flex-1 items-center justify-between text-white">
+          <div>© 2026 Document Upload</div>
+          <div className="flex items-center gap-x-2">
+            <GitHubIcon /> GitHub
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
 }

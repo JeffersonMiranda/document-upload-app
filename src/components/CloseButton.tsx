@@ -1,12 +1,12 @@
-import type { ButtonHTMLAttributes } from "react"
+import type { ButtonHTMLAttributes } from 'react';
 
 interface CloseButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  label?: string
+  label?: string;
 }
 
 export function CloseButton({
-  label = "Close",
-  className = "",
+  label = 'Close',
+  className = '',
   ...props
 }: CloseButtonProps) {
   return (
@@ -31,5 +31,5 @@ export function CloseButton({
         <path d="m6 6 12 12" />
       </svg>
     </button>
-  )
+  );
 }

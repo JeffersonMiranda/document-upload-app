@@ -1,26 +1,26 @@
-"use client"
+'use client';
 
-import { type ComponentProps, useCallback } from "react"
-import { useDropzone } from "react-dropzone"
+import { type ComponentProps, useCallback } from 'react';
+import { useDropzone } from 'react-dropzone';
 
-type UploadAreaProps = ComponentProps<"div"> & {
-  onSelectHandler: (files: File[]) => void
-}
+type UploadAreaProps = ComponentProps<'div'> & {
+  onSelectHandler: (files: File[]) => void;
+};
 
 export function UploadArea(props: UploadAreaProps) {
   const onDrop = useCallback(
     (acceptedFiles: File[]) => {
-      props.onSelectHandler(acceptedFiles)
+      props.onSelectHandler(acceptedFiles);
     },
-    [props.onSelectHandler],
-  )
+    [props.onSelectHandler]
+  );
 
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop })
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop });
 
   return (
     <div
       {...getRootProps()}
-      className={`w-200 h-50 border cursor-pointer flex flex-col items-center justify-center text-center border-dashed bg-white rounded-md ${props.className}`}
+      className={`flex h-50 w-200 cursor-pointer flex-col items-center justify-center rounded-md border border-dashed bg-white text-center ${props.className}`}
     >
       <input {...getInputProps()} />
 
@@ -29,7 +29,7 @@ export function UploadArea(props: UploadAreaProps) {
       <p className="font-light"> PDF, JPG and PNG are allowed </p>
       <p className="font-light"> Up to 10MB </p>
 
-      {<span> {isDragActive ? "Drop the documents here..." : ""} </span>}
+      {<span> {isDragActive ? 'Drop the documents here...' : ''} </span>}
     </div>
-  )
+  );
 }
