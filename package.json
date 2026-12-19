@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-query": "^5.108.9",
     "axios": "^1.22.0",
     "pretty-bytes": "^7.2.0",
