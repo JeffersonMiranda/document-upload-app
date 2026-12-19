@@ -40,14 +40,17 @@ function SelectedFileUpload({
 export default function App() {
   const [filesToUpload, setFilesToUpload] = useState<File[]>([]);
 
-  const { mutateAsync } = useUploadDocuments();
+  const { mutateAsync, isPending } = useUploadDocuments();
 
   console.log('🚀 ~ Home ~ filesToUpload:', filesToUpload);
 
   async function uploadButtonOnClick() {
-    const response = await mutateAsync(filesToUpload);
-
-    console.log('🚀 ~ uploadButtonOnClick ~ response:', response);
+    try {
+      const response = await mutateAsync(filesToUpload);
+      console.log('🚀 ~ uploadButtonOnClick ~ response:', response);
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   return (
@@ -93,6 +96,7 @@ export default function App() {
 
               <div className="mt-5 flex justify-center">
                 <UploadButton
+                  isLoading={isPending}
                   disabled={filesToUpload.length === 0}
                   onClick={uploadButtonOnClick}
                 />
