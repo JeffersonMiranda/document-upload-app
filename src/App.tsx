@@ -7,6 +7,11 @@ import { formatMapper, type Format } from './helpers';
 import { CloseButton } from './components/CloseButton';
 import prettyBytes from 'pretty-bytes';
 import { GitHubIcon } from './components/GitHubIcon';
+import { useGetDocuments } from './hooks/useGetDocuments';
+import {
+  UploadedDocumentFile,
+  type DocumentStatus,
+} from './components/UploadedDocumentFile';
 
 type SelectedFileUploadProps = {
   format: Format;
@@ -39,6 +44,9 @@ function SelectedFileUpload({
 
 export default function App() {
   const [filesToUpload, setFilesToUpload] = useState<File[]>([]);
+
+  const { data, isLoading } = useGetDocuments();
+  console.log('🚀 ~ App ~ data:', data);
 
   const { mutateAsync, isPending } = useUploadDocuments();
 
@@ -103,6 +111,21 @@ export default function App() {
               </div>
             </>
           )}
+
+          <div className="mt-10 grid grid-cols-3 gap-5">
+            {data?.map((document) => {
+              return (
+                <UploadedDocumentFile
+                  key={document.filename}
+                  filename={document.filename}
+                  filesize={document.sizeInBytes}
+                  format={document.format}
+                  status={document.status as DocumentStatus}
+                  thumbnailLink={document.thumbnailUrl ?? ''}
+                />
+              );
+            })}
+          </div>
         </div>
       </main>
 
