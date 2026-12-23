@@ -4,8 +4,6 @@ import type { components } from '../types/api';
 
 const DOCUMENTS_ENDPOINT = `${import.meta.env.VITE_API_URL}/documents`;
 
-export type DocumentItem = components['schemas']['Document'];
-
 type ListDocumentsResponse = components['schemas']['ListDocumentsResponse'];
 
 export function useGetDocuments() {

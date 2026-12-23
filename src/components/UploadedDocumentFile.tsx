@@ -3,16 +3,22 @@ import { formatMapper, statusMapper } from '../helpers';
 import FallbackImage from './../assets/fallback-image.png';
 import prettyBytes from 'pretty-bytes';
 import type { components } from '../types/api';
+import { useDeleteDocuments } from '../hooks/useDeleteDocuments';
+import { toast } from 'sonner';
+import { TrashIcon } from './TrashIcon';
+import { DownloadFileIcon } from './DownloadFileIcon';
 
 export type DocumentStatus = components['schemas']['DocumentStatus'];
 export type DocumentFormat = components['schemas']['DocumentFormat'];
 
 type UploadedDocumentFileProps = ComponentProps<'div'> & {
+  documentId: string;
   filename: string;
   filesize: number;
   format: DocumentFormat;
   status: DocumentStatus;
   thumbnailLink: string;
+  onDeleteFileSuccessfully: () => void;
 };
 
 const STATUS_CLASS: Record<DocumentStatus, string> = {
@@ -22,14 +28,32 @@ const STATUS_CLASS: Record<DocumentStatus, string> = {
 };
 
 export function UploadedDocumentFile({
+  documentId,
   filename,
   filesize,
   format,
   status,
   thumbnailLink,
   className,
+  onDeleteFileSuccessfully,
   ...props
 }: UploadedDocumentFileProps) {
+  const { mutateAsync, isPending } = useDeleteDocuments();
+
+  async function onDeleteDocumentHandler() {
+    try {
+      await mutateAsync(documentId);
+
+      onDeleteFileSuccessfully();
+
+      toast.success('Document successfully deleted!');
+    } catch (error) {
+      console.error(error);
+
+      toast.error(error as string);
+    }
+  }
+
   return (
     <div
       className="flex flex-col rounded-sm border border-slate-200/80 bg-white p-2"
@@ -61,6 +85,20 @@ export function UploadedDocumentFile({
         >
           {statusMapper(status)}
         </span>
+      </div>
+
+      <div className="mt-3 flex justify-between">
+        <div role="button" className="cursor-pointer">
+          <DownloadFileIcon />
+        </div>
+
+        <div
+          role="button"
+          className={`cursor-pointer ${isPending ? 'animate-spin' : ''}`}
+          onClick={onDeleteDocumentHandler}
+        >
+          <TrashIcon />
+        </div>
       </div>
     </div>
   );

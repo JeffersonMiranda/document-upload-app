@@ -47,7 +47,7 @@ function SelectedFileUpload({
 export default function App() {
   const [filesToUpload, setFilesToUpload] = useState<File[]>([]);
 
-  const { data } = useGetDocuments();
+  const { data, refetch: refechDocuments } = useGetDocuments();
 
   const { mutateAsync, isPending } = useUploadDocuments();
 
@@ -114,11 +114,13 @@ export default function App() {
               return (
                 <UploadedDocumentFile
                   key={document.id}
+                  documentId={document.id}
                   filename={document.filename}
                   filesize={document.sizeInBytes}
                   format={document.format}
                   status={document.status as DocumentStatus}
                   thumbnailLink={document.thumbnailUrl ?? ''}
+                  onDeleteFileSuccessfully={refechDocuments}
                 />
               );
             })}
