@@ -1,9 +1,12 @@
 import { useMutation } from '@tanstack/react-query';
 import axios from 'axios';
+import type { components } from '../types/api';
 
 const DOCUMENTS_ENDPOINT = `${import.meta.env.VITE_API_URL}/documents`;
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+export type UploadErrorResponse = components['schemas']['ValidationError'];
 
 export function useUploadDocuments() {
   return useMutation({

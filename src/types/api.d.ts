@@ -38,9 +38,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": {
-                            message: string;
-                        };
+                        "application/json": components["schemas"]["ValidationError"];
                     };
                 };
             };
@@ -108,12 +106,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": {
-                            message: string;
-                            errors: {
-                                [key: string]: string[];
-                            };
-                        };
+                        "application/json": components["schemas"]["ValidationError"];
                     };
                 };
             };
@@ -128,6 +121,12 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        ValidationError: {
+            message: string;
+            errors: {
+                [key: string]: string[];
+            };
+        };
         ListDocumentsResponse: {
             count: number;
             documents: components["schemas"]["Document"][];
