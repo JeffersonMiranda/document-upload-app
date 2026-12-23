@@ -94,8 +94,7 @@ export interface components {
             id: string;
             /** @example contrato.pdf */
             filename: string;
-            /** @example application/pdf */
-            format: string;
+            format: components["schemas"]["DocumentFormat"];
             /** @example 145020 */
             sizeInBytes: number;
             /** @example documents-bucket */
@@ -105,11 +104,22 @@ export interface components {
             /** @example thumbnails/550e8400.webp */
             thumbnailKey: string | null;
             thumbnailUrl: string | null;
-            /** @example PROCESSED */
-            status: string;
+            /** @example https:// */
+            fileUrl: string;
+            status: components["schemas"]["DocumentStatus"];
             /** @example 2026-12-20T22:00:00.000Z */
             createdAt: string;
         };
+        /**
+         * @example application/pdf
+         * @enum {string}
+         */
+        DocumentFormat: "application/pdf" | "image/png" | "image/jpeg" | "text/csv";
+        /**
+         * @example PROCESSED
+         * @enum {string}
+         */
+        DocumentStatus: "PROCESSING" | "PROCESSED" | "FAILED";
         UploadDocumentsResponse: {
             message: string;
             count: number;
@@ -118,8 +128,7 @@ export interface components {
         QueuedDocument: {
             /** @example contrato.pdf */
             filename: string;
-            /** @example application/pdf */
-            format: string;
+            format: components["schemas"]["DocumentFormat"];
             /** @example 145020 */
             sizeInBytes: number;
             /** @example documents-bucket */
