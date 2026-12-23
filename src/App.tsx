@@ -53,9 +53,7 @@ export default function App() {
 
   async function uploadButtonOnClick() {
     try {
-      const response = await mutateAsync(filesToUpload);
-
-      console.log('🚀 ~ uploadButtonOnClick ~ response:', response);
+      await mutateAsync(filesToUpload);
 
       toast.success('File(s) uploaded successfully!');
 
