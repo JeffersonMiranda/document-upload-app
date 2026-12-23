@@ -81,7 +81,7 @@ export function UploadedDocumentFile({
         </div>
 
         <span
-          className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_CLASS[status]}`}
+          className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_CLASS[status]}`}
         >
           {statusMapper(status)}
         </span>
