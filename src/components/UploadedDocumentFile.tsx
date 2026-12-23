@@ -31,28 +31,36 @@ export function UploadedDocumentFile({
   ...props
 }: UploadedDocumentFileProps) {
   return (
-    <div className="h-40 rounded-sm bg-white p-2" {...props}>
-      <img
-        src={thumbnailLink || FallbackImage}
-        alt={filename}
-        className="h-25 w-full rounded-sm object-cover"
-        onError={(e) => {
-          e.currentTarget.onerror = null;
-          e.currentTarget.src = FallbackImage;
-        }}
-      />
+    <div
+      className="flex flex-col rounded-sm border border-slate-200/80 bg-white p-2"
+      {...props}
+    >
+      <div className="flex h-28 w-full items-center justify-center overflow-hidden rounded-sm bg-slate-100">
+        <img
+          src={thumbnailLink || FallbackImage}
+          alt={filename}
+          className="h-full w-full rounded-sm object-cover"
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = FallbackImage;
+          }}
+        />
+      </div>
+
       {/* <div>[{filename}]</div> */}
 
-      <div className="mt-3 flex justify-between">
-        <div className="flex justify-between gap-x-0.5 text-sm font-medium">
-          <div>{prettyBytes(filesize)}</div> |<div>{formatMapper(format)}</div>
+      <div className="mt-2.5 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 truncate text-xs font-medium text-slate-600">
+          <span className="whitespace-nowrap">{prettyBytes(filesize)}</span>
+          <span className="text-slate-300">|</span>
+          <span className="truncate">{formatMapper(format)}</span>
         </div>
 
-        <div
-          className={`rounded-4xl px-3 py-1 text-sm ${STATUS_CLASS[status]}`}
+        <span
+          className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_CLASS[status]}`}
         >
           {statusMapper(status)}
-        </div>
+        </span>
       </div>
     </div>
   );

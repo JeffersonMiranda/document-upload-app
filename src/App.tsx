@@ -72,7 +72,7 @@ export default function App() {
       <main className="mx-auto flex w-full flex-1 flex-col items-center justify-between bg-gray-100 px-16">
         <div className="content-container">
           <UploadArea
-            className="mt-10"
+            className="m-auto mt-10 w-80"
             onSelectHandler={(newFiles) => {
               setFilesToUpload((existingFiles) => [
                 ...existingFiles,
@@ -111,7 +111,7 @@ export default function App() {
             </>
           )}
 
-          <div className="my-10 grid grid-cols-3 gap-5">
+          <div className="my-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {data?.map((document) => {
               return (
                 <UploadedDocumentFile
