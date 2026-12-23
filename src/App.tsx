@@ -45,12 +45,9 @@ function SelectedFileUpload({
 export default function App() {
   const [filesToUpload, setFilesToUpload] = useState<File[]>([]);
 
-  const { data, isLoading } = useGetDocuments();
-  console.log('🚀 ~ App ~ data:', data);
+  const { data } = useGetDocuments();
 
   const { mutateAsync, isPending } = useUploadDocuments();
-
-  console.log('🚀 ~ Home ~ filesToUpload:', filesToUpload);
 
   async function uploadButtonOnClick() {
     try {
@@ -116,7 +113,7 @@ export default function App() {
             {data?.map((document) => {
               return (
                 <UploadedDocumentFile
-                  key={document.filename}
+                  key={document.id}
                   filename={document.filename}
                   filesize={document.sizeInBytes}
                   format={document.format}
