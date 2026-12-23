@@ -27,7 +27,7 @@ export function UploadArea(props: UploadAreaProps) {
       <p className="font-bold"> Drag & drop files here </p>
       <p className="font-light"> or click to browse </p>
       <p className="font-light"> PDF, JPG and PNG are allowed </p>
-      <p className="font-light"> Up to 10MB </p>
+      <p className="font-light"> Up to 2MB </p>
 
       {<span> {isDragActive ? 'Drop the documents here...' : ''} </span>}
     </div>

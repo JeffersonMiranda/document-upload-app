@@ -1,5 +1,9 @@
+import axios from 'axios';
 import { useState } from 'react';
-import { useUploadDocuments } from './hooks/useUploadDocuments';
+import {
+  useUploadDocuments,
+  type UploadErrorResponse,
+} from './hooks/useUploadDocuments';
 import { UploadArea } from './components/UploadArea';
 import { UploadButton } from './components/UploadButton';
 import { formatMapper } from './helpers';
@@ -57,9 +61,19 @@ export default function App() {
 
       toast.success('File(s) uploaded successfully!');
 
+      refechDocuments();
+
       setFilesToUpload([]);
     } catch (error) {
       console.error(error);
+
+      if (axios.isAxiosError<UploadErrorResponse>(error)) {
+        toast.error(error.message);
+
+        return;
+      }
+
+      toast.error('Unexpected error whilel uploading files.');
     }
   }
 
