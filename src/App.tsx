@@ -13,6 +13,7 @@ import {
 } from './components/UploadedDocumentFile';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { toast } from 'sonner';
 
 type SelectedFileUploadProps = {
   format: DocumentFormat;
@@ -55,6 +56,10 @@ export default function App() {
       const response = await mutateAsync(filesToUpload);
 
       console.log('🚀 ~ uploadButtonOnClick ~ response:', response);
+
+      toast.success('File(s) uploaded successfully!');
+
+      setFilesToUpload([]);
     } catch (error) {
       console.error(error);
     }
