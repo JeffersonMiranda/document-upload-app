@@ -1,20 +1,21 @@
 import { useState } from 'react';
 import { useUploadDocuments } from './hooks/useUploadDocuments';
-import UploadIcon from './components/UploadIcon';
 import { UploadArea } from './components/UploadArea';
 import { UploadButton } from './components/UploadButton';
-import { formatMapper, type Format } from './helpers';
+import { formatMapper } from './helpers';
 import { CloseButton } from './components/CloseButton';
 import prettyBytes from 'pretty-bytes';
-import { GitHubIcon } from './components/GitHubIcon';
 import { useGetDocuments } from './hooks/useGetDocuments';
 import {
   UploadedDocumentFile,
+  type DocumentFormat,
   type DocumentStatus,
 } from './components/UploadedDocumentFile';
+import { Footer } from './components/Footer';
+import { Header } from './components/Header';
 
 type SelectedFileUploadProps = {
-  format: Format;
+  format: DocumentFormat;
   filename: string;
   filesize: number;
   onRemove: () => void;
@@ -52,6 +53,7 @@ export default function App() {
   async function uploadButtonOnClick() {
     try {
       const response = await mutateAsync(filesToUpload);
+
       console.log('🚀 ~ uploadButtonOnClick ~ response:', response);
     } catch (error) {
       console.error(error);
@@ -60,12 +62,7 @@ export default function App() {
 
   return (
     <div className="mx-auto flex w-full flex-1 flex-col">
-      <header className="h-32 w-full">
-        <div className="mx-auto flex content-container items-center gap-x-4 pt-12">
-          <UploadIcon />
-          <h1 className="text-3xl">Document Uploader</h1>
-        </div>
-      </header>
+      <Header />
 
       <main className="mx-auto flex w-full flex-1 flex-col items-center justify-between bg-gray-100 px-16">
         <div className="content-container">
@@ -90,7 +87,7 @@ export default function App() {
                   return (
                     <SelectedFileUpload
                       key={file.name}
-                      format={file.type as Format}
+                      format={file.type as DocumentFormat}
                       filename={file.name}
                       filesize={file.size}
                       onRemove={() => {}}
@@ -126,14 +123,7 @@ export default function App() {
         </div>
       </main>
 
-      <footer className="flex h-20 w-full bg-gray-900">
-        <div className="mx-auto flex content-container flex-1 items-center justify-between text-white">
-          <div>© 2026 Document Upload</div>
-          <div className="flex items-center gap-x-2">
-            <GitHubIcon /> GitHub
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
