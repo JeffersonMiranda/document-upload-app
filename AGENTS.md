@@ -16,13 +16,16 @@ Write repository content in English. Preserve API contracts, user content, and t
 - Run affected tests and relevant type, lint, and build checks. For layout changes, verify long filenames at 320 px, desktop width, and 200% zoom in a browser.
 - Report changes, results, and checks skipped. Separate existing failures from regressions.
 
-## Subagent Delegation
+## Subagent delegation
 
-- Delegate specialized tasks when they benefit from
-  independent analysis or isolated context.
-- Run independent reviews in parallel when appropriate.
-- Keep implementation under the main agent's control.
-- Avoid delegating trivial tasks.
-- Consolidate findings and remove duplicate recommendations.
-- Resolve conflicting recommendations before implementation.
-- Avoid unnecessary context sharing between agents.
+- Delegate only when independent analysis or isolated context adds value. Run independent reviews in parallel when useful.
+- Give each reviewer a specific question and relevant paths. Request concise findings with evidence.
+- The main agent owns implementation, merges duplicate findings, and resolves conflicting recommendations before editing.
+
+## RTK and context efficiency
+
+- If the RTK hook is active, run commands normally. Otherwise, use RTK when installed for supported, verbose commands such as `rtk git diff --stat` and `rtk test npm run test:run`. Fall back to native commands when unavailable.
+- Preserve raw output for scripts and machine-readable data. Filter GitHub CLI responses with `--json` and `--jq`.
+- Start with targeted searches and relevant file sections. Reuse unchanged context. Expand when evidence is incomplete.
+- Check exit codes. If a summary hides a failure, inspect the full log or rerun only the failing check unfiltered. Never repeat a mutation just to recover output.
+- Report outcomes and relevant errors instead of pasting logs. Use `rtk gain` only when measuring estimated command-output savings.
