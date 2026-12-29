@@ -1,0 +1,57 @@
+---
+description: Testing standards for unit and integration tests using Vitest, React Testing Library and MSW
+globs: '**/*.{test,spec}.{ts,tsx}'
+alwaysApply: false
+---
+
+# Testing Standards
+
+## General Principles
+
+- Test behavior rather than implementation details.
+- Write simple, readable and deterministic tests.
+- Prioritize meaningful coverage over coverage percentages.
+- Follow the Arrange, Act, Assert pattern.
+- Keep tests independent and isolated.
+- Use descriptive test names that communicate expected behavior.
+- Avoid unnecessary test abstractions.
+
+## File Organization
+
+- Colocate test files with their corresponding source files.
+- Use `.test.ts` for utility functions.
+- Use `.test.tsx` for React components.
+- Reuse the existing test setup and shared utilities.
+
+## React Testing Library
+
+- Prefer accessible queries such as getByRole and getByLabelText.
+- Use data-testid only when semantic queries are insufficient.
+- Prefer userEvent over fireEvent.
+- Use userEvent.setup() for each test requiring interactions.
+- Avoid testing internal component state.
+- Avoid testing CSS classes and DOM structure.
+- Avoid snapshot tests unless explicitly requested.
+
+## Mocking
+
+- Use MSW to mock HTTP requests.
+- Never mock Axios directly in integration tests.
+- Avoid mocking TanStack Query hooks.
+- Avoid mocking child components unless necessary.
+- Use realistic mock data that matches API contracts.
+- Never perform real HTTP requests during tests.
+
+## Async Testing
+
+- Use findBy queries for asynchronous elements.
+- Use waitFor for asynchronous assertions when necessary.
+- Never use arbitrary timeouts or sleep functions.
+- Always await asynchronous user interactions.
+
+## Coverage
+
+- Cover successful scenarios and relevant failure cases.
+- Cover meaningful edge cases and user interactions.
+- Include regression tests when fixing bugs.
+- Avoid testing third-party library internals.
