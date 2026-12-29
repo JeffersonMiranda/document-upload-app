@@ -22,10 +22,10 @@ Write repository content in English. Preserve API contracts, user content, and t
 - Give each reviewer a specific question and relevant paths. Request concise findings with evidence.
 - The main agent owns implementation, merges duplicate findings, and resolves conflicting recommendations before editing.
 
-## RTK and context efficiency
+## RTK and Context Efficiency
 
-- If the RTK hook is active, run commands normally. Otherwise, use RTK when installed for supported, verbose commands such as `rtk git diff --stat` and `rtk test npm run test:run`. Fall back to native commands when unavailable.
-- Preserve raw output for scripts and machine-readable data. Filter GitHub CLI responses with `--json` and `--jq`.
-- Start with targeted searches and relevant file sections. Reuse unchanged context. Expand when evidence is incomplete.
-- Check exit codes. If a summary hides a failure, inspect the full log or rerun only the failing check unfiltered. Never repeat a mutation just to recover output.
-- Report outcomes and relevant errors instead of pasting logs. Use `rtk gain` only when measuring estimated command-output savings.
+- Prefer RTK for supported Git, GitHub CLI, test, lint and build commands. Fall back to native commands when necessary.
+- Preserve raw output for scripts and machine-readable data. Filter GitHub CLI responses using `--json` and `--jq`.
+- Prefer targeted searches and relevant file sections. Avoid reading unchanged files repeatedly.
+- Check exit codes and inspect unfiltered logs when necessary. Never repeat mutations to recover output.
+- Keep reports concise and avoid reproducing entire logs.
