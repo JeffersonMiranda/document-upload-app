@@ -15,3 +15,14 @@ Write repository content in English. Preserve API contracts, user content, and t
 - Preserve behavior during refactors. Reproduce bugs before fixing them. Discuss new dependencies and API changes first.
 - Run affected tests and relevant type, lint, and build checks. For layout changes, verify long filenames at 320 px, desktop width, and 200% zoom in a browser.
 - Report changes, results, and checks skipped. Separate existing failures from regressions.
+
+## Subagent Delegation
+
+- Delegate specialized tasks when they benefit from
+  independent analysis or isolated context.
+- Run independent reviews in parallel when appropriate.
+- Keep implementation under the main agent's control.
+- Avoid delegating trivial tasks.
+- Consolidate findings and remove duplicate recommendations.
+- Resolve conflicting recommendations before implementation.
+- Avoid unnecessary context sharing between agents.
