@@ -1,0 +1,33 @@
+---
+description: TypeScript coding standards and type safety
+globs: '**/*.{ts,tsx}'
+alwaysApply: false
+---
+
+# TypeScript Standards
+
+## Naming Conventions
+
+- Use descriptive and meaningful names for variables,
+  constants, functions and parameters.
+- Avoid generic names such as `data`, `item`, `value`,
+  `result`, `temp` and `obj`.
+- Avoid single-letter variable names.
+- Prefer domain-specific names that communicate intent.
+- Avoid unnecessary abbreviations.
+- Rename generic destructured properties to meaningful,
+  domain-specific names when appropriate.
+- Prefer simple, readable and idiomatic TypeScript.
+  Avoid clever solutions and unnecessary type complexity.
+- Never use `any`, including in tests and mocks.
+- Use `unknown` when the type is genuinely unknown.
+- Narrow unknown values before accessing their properties.
+- Avoid type assertions unless strictly necessary.
+- Never use double assertions through `unknown`.
+- Avoid non-null assertions.
+- Prefer type inference when types are obvious.
+- Use type-only imports where applicable.
+- Never suppress TypeScript errors to bypass type safety.
+- Reuse existing types before creating new ones.
+- Avoid unnecessary generics and abstractions.
+- Validate external data at system boundaries.

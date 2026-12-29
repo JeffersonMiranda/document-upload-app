@@ -1,0 +1,41 @@
+---
+description: Frontend architecture, component conventions, styling and data fetching
+globs: '**/*.{ts,tsx}'
+alwaysApply: false
+---
+
+# Frontend Conventions
+
+## React Components
+
+- Use React's `ComponentProps` when extending native HTML
+  element props.
+- Prefer `type` over `interface` for component props.
+- Keep components as pure and declarative as possible.
+- Extract complex business logic into custom hooks or
+  helper functions.
+- Keep presentation separate from business logic.
+- Prefer pure helper functions when React hooks are
+  unnecessary.
+
+## Data Fetching
+
+- Use Axios for HTTP requests.
+- Use TanStack Query for server state management,
+  data fetching, caching and mutations.
+- Do not use the native Fetch API for application requests.
+- Avoid duplicating server state in local component state.
+
+## Notifications
+
+- Use the existing toast library for general-purpose
+  user notifications.
+- Reuse the existing notification configuration.
+- Do not introduce additional notification libraries.
+
+## Styling
+
+- Use Tailwind CSS as the primary styling solution.
+- Use plain CSS only when Tailwind CSS is insufficient.
+- Prefer existing design tokens and theme values.
+- Avoid inline styles unless required for dynamic values.
