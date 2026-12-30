@@ -62,7 +62,7 @@ export function UploadedDocumentFile({
 
   return (
     <div
-      className="flex flex-col rounded-sm border border-slate-200/80 bg-white p-2"
+      className="flex min-w-0 flex-col rounded-sm border border-slate-200/80 bg-white p-2"
       {...props}
     >
       <div className="flex h-28 w-full items-center justify-center overflow-hidden rounded-sm bg-slate-100">
@@ -85,7 +85,7 @@ export function UploadedDocumentFile({
       </p>
 
       <div className="mt-2.5 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 truncate text-xs font-medium text-slate-600">
+        <div className="flex min-w-0 flex-1 items-center gap-1.5 truncate text-xs font-medium text-slate-600">
           <span className="whitespace-nowrap">{prettyBytes(filesize)}</span>
           <span className="text-slate-300">|</span>
           <span className="truncate">{formatMapper(format)}</span>
