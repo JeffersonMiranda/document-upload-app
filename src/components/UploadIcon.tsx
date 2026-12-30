@@ -1,4 +1,6 @@
-const UploadIcon = (props) => (
+import type { ComponentProps } from 'react';
+
+const UploadIcon = (props: ComponentProps<'svg'>) => (
   <svg
     fill="#7C3AED"
     height="34px"

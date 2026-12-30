@@ -2,35 +2,53 @@
 
 import type { ComponentProps } from 'react';
 
-type UploadButtonProps = ComponentProps<'button'> & {
+type UploadButtonProps = Omit<ComponentProps<'button'>, 'type'> & {
   isLoading?: boolean;
 };
 
-export function UploadButton(props: UploadButtonProps) {
+export function UploadButton({
+  isLoading = false,
+  className = '',
+  disabled,
+  children,
+  ...buttonProps
+}: UploadButtonProps) {
+  const isDisabled = Boolean(disabled) || isLoading;
+
   return (
     <button
-      {...props}
-      className={`rounded-md bg-blue-700 px-5 py-2 font-semibold text-white hover:cursor-pointer disabled:opacity-60 ${props.className}`}
-      type="submit"
+      {...buttonProps}
+      type="button"
+      disabled={isDisabled}
+      aria-busy={isLoading}
+      className={`rounded-md bg-blue-700 px-5 py-2 font-semibold text-white hover:cursor-pointer disabled:opacity-60 ${className}`}
     >
-      {props.isLoading ? (
-        <svg class="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
-          <circle
-            class="opacity-25"
-            cx="12"
-            cy="12"
-            r="10"
-            stroke="currentColor"
-            stroke-width="4"
-          />
-          <path
-            class="opacity-75"
-            fill="currentColor"
-            d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
-          />
-        </svg>
+      {isLoading ? (
+        <>
+          <svg
+            className="mx-auto h-4 w-4 animate-spin"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle
+              className="opacity-25"
+              cx="12"
+              cy="12"
+              r="10"
+              stroke="currentColor"
+              strokeWidth="4"
+            />
+            <path
+              className="opacity-75"
+              fill="currentColor"
+              d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+            />
+          </svg>
+          <span className="sr-only">Upload files</span>
+        </>
       ) : (
-        'Upload files'
+        (children ?? 'Upload files')
       )}
     </button>
   );

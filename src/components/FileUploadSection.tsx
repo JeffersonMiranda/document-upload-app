@@ -51,7 +51,7 @@ export function FileUploadSection() {
           <div className="mt-5 flex justify-center">
             <UploadButton
               isLoading={isPending}
-              disabled={filesToUpload.length === 0}
+              disabled={filesToUpload.length === 0 || isPending}
               onClick={uploadButtonOnClick}
             />
           </div>
