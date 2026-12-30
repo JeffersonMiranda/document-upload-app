@@ -19,10 +19,12 @@ export function SelectedFileUpload({
   closeButtonRef,
 }: SelectedFileUploadProps) {
   return (
-    <div className="flex justify-between">
-      <div className="flex items-center gap-x-3">
-        <div className="font-semibold"> {formatMapper(format)}</div>
-        <div className="max-w-[125] truncate text-sm"> {filename}</div>
+    <div className="flex min-w-0 justify-between gap-2">
+      <div className="flex min-w-0 flex-1 items-center gap-x-3">
+        <div className="shrink-0 font-semibold">{formatMapper(format)}</div>
+        <div className="min-w-0 flex-1 truncate text-sm" title={filename}>
+          {filename}
+        </div>
       </div>
 
       <div className="flex items-center gap-x-3">

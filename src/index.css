@@ -82,5 +82,7 @@ body {
 }
 
 @utility content-container {
+  width: 100%;
+  min-width: 0;
   max-width: 1200px;
 }

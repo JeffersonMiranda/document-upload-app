@@ -8,8 +8,8 @@ export default function App() {
     <div className="mx-auto flex w-full flex-1 flex-col">
       <Header />
 
-      <main className="mx-auto flex w-full flex-1 flex-col items-center justify-between bg-gray-100 px-16">
-        <div className="content-container">
+      <main className="mx-auto flex w-full min-w-0 flex-1 flex-col items-center justify-between bg-gray-100 px-4 sm:px-8 lg:px-16">
+        <div className="content-container min-w-0">
           <FileUploadSection />
           <DocumentList />
         </div>

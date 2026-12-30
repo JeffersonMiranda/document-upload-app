@@ -19,7 +19,7 @@ export function FileUploadSection() {
     <>
       <UploadArea
         ref={uploadAreaRef}
-        className="m-auto mt-10 w-80"
+        className="m-auto mt-10 w-full max-w-80"
         onSelectHandler={addPendingFiles}
       />
 

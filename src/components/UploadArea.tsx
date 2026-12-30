@@ -35,7 +35,7 @@ export function UploadArea(props: UploadAreaProps) {
           props.ref.current = element;
         }
       }}
-      className={`flex h-50 w-200 cursor-pointer flex-col items-center justify-center rounded-md border border-dashed bg-white text-center ${props.className}`}
+      className={`flex h-50 w-full max-w-80 cursor-pointer flex-col items-center justify-center rounded-md border border-dashed bg-white text-center ${props.className}`}
     >
       <input {...getInputProps()} />
 
@@ -44,7 +44,7 @@ export function UploadArea(props: UploadAreaProps) {
       <p className="font-light"> PDF, JPG and PNG are allowed </p>
       <p className="font-light"> Up to 2MB </p>
 
-      {<span> {isDragActive ? 'Drop the documents here...' : ''} </span>}
+      {<span> {isDragActive ? 'Drop the documents here…' : ''} </span>}
     </div>
   );
 }
