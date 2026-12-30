@@ -44,6 +44,9 @@ export function UploadedDocumentFile({
   ...props
 }: UploadedDocumentFileProps) {
   const { mutateAsync, isPending } = useDeleteDocuments();
+  const canRetrieveFile = status === 'PROCESSED' && fileUrl.length > 0;
+
+  console.log('🚀 ~ UploadedDocumentFile ~ canRetrieveFile:', canRetrieveFile);
 
   async function onDeleteDocumentHandler() {
     try {
@@ -98,16 +101,26 @@ export function UploadedDocumentFile({
       </div>
 
       <div className="mt-3 flex justify-between">
-        <a
-          href={fileUrl}
-          download={filename}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Download ${filename}`}
-          className={actionControlClassName}
-        >
-          <DownloadFileIcon />
-        </a>
+        {canRetrieveFile ? (
+          <a
+            href={fileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Download ${filename}`}
+            className={actionControlClassName}
+          >
+            <DownloadFileIcon />
+          </a>
+        ) : (
+          <button
+            type="button"
+            disabled
+            aria-label={`Download ${filename} (unavailable)`}
+            className={`${actionControlClassName} cursor-not-allowed opacity-60`}
+          >
+            <DownloadFileIcon />
+          </button>
+        )}
 
         <button
           type="button"
