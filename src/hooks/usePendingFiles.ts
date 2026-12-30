@@ -76,14 +76,27 @@ export function usePendingFiles() {
   }
 
   async function uploadButtonOnClick() {
+    if (isPending) {
+      return;
+    }
+
+    const uploadBatch = filesToUpload;
+    const uploadedPendingIds = new Set(
+      uploadBatch.map((pendingFile) => pendingFile.id)
+    );
+
     try {
-      await mutateAsync(filesToUpload.map((pendingFile) => pendingFile.file));
+      await mutateAsync(uploadBatch.map((pendingFile) => pendingFile.file));
 
       toast.success('File(s) uploaded successfully!');
 
       void queryClient.refetchQueries({ queryKey: documentsQueryKey });
 
-      setFilesToUpload([]);
+      setFilesToUpload((currentFiles) =>
+        currentFiles.filter(
+          (pendingFile) => !uploadedPendingIds.has(pendingFile.id)
+        )
+      );
     } catch (error) {
       console.error(error);
 
