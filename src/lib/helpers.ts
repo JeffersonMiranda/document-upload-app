@@ -21,6 +21,5 @@ const STATUS_MAP: Record<DocumentStatus, string> = {
 };
 
 export function statusMapper(status: DocumentStatus) {
-  console.log('🚀 ~ statusMapper ~ status:', status);
   return STATUS_MAP[status];
 }
