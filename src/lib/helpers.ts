@@ -30,10 +30,6 @@ const STATUS_MAP: Record<DocumentStatus, string> = {
   FAILED: 'Failed',
 };
 
-export type UploadFileValidationResult =
-  | { accepted: true; format: DocumentFormat }
-  | { accepted: false; errorMessage: string };
-
 export type InspectedUploadFile = {
   format: DocumentFormat | null;
   formatLabel: string;
@@ -119,17 +115,4 @@ export function inspectUploadFile(file: File): InspectedUploadFile {
     formatLabel,
     errorMessage: null,
   };
-}
-
-export function validateUploadFile(file: File): UploadFileValidationResult {
-  const inspection = inspectUploadFile(file);
-
-  if (inspection.errorMessage || !inspection.format) {
-    return {
-      accepted: false,
-      errorMessage: inspection.errorMessage ?? 'Use PDF, DOC, or DOCX.',
-    };
-  }
-
-  return { accepted: true, format: inspection.format };
 }
