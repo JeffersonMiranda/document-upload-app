@@ -4,196 +4,199 @@
  */
 
 export interface paths {
-    "/documents/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Document excluded successfully! */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Document not found! */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ValidationError"];
-                    };
-                };
-            };
-        };
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+  '/documents/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/documents": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          id: string;
         };
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description List of processed documents */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ListDocumentsResponse"];
-                    };
-                };
-            };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description Document deleted successfully */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
         };
-        put?: never;
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: {
-                content: {
-                    "multipart/form-data": {
-                        files?: unknown;
-                    };
-                };
-            };
-            responses: {
-                /** @description Documents queued for processing */
-                202: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["UploadDocumentsResponse"];
-                    };
-                };
-                /** @description Invalid payload */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["ValidationError"];
-                    };
-                };
-            };
+        /** @description Document not found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ValidationError'];
+          };
         };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+      };
     };
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/documents': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description List of processed documents */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ListDocumentsResponse'];
+          };
+        };
+      };
+    };
+    put?: never;
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: {
+        content: {
+          'multipart/form-data': {
+            files?: unknown;
+          };
+        };
+      };
+      responses: {
+        /** @description Documents uploaded and queued for processing */
+        202: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['UploadDocumentsResponse'];
+          };
+        };
+        /** @description Invalid payload. Only PDF, DOC and DOCX files are allowed */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ValidationError'];
+          };
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
-    schemas: {
-        ValidationError: {
-            message: string;
-            errors: {
-                [key: string]: string[];
-            };
-        };
-        ListDocumentsResponse: {
-            count: number;
-            documents: components["schemas"]["Document"][];
-        };
-        Document: {
-            /**
-             * Format: uuid
-             * @example 550e8400-e29b-41d4-a716-446655440000
-             */
-            id: string;
-            /** @example contrato.pdf */
-            filename: string;
-            format: components["schemas"]["DocumentFormat"];
-            /** @example 145020 */
-            sizeInBytes: number;
-            /** @example documents-bucket */
-            bucket: string;
-            /** @example documents/550e8400/contrato.pdf */
-            storageKey: string;
-            /** @example thumbnails/550e8400.webp */
-            thumbnailKey: string | null;
-            thumbnailUrl: string | null;
-            /** @example https:// */
-            fileUrl: string;
-            status: components["schemas"]["DocumentStatus"];
-            /** @example 2026-12-20T22:00:00.000Z */
-            createdAt: string;
-        };
-        /**
-         * @example application/pdf
-         * @enum {string}
-         */
-        DocumentFormat: "application/pdf" | "image/png" | "image/jpeg" | "text/csv";
-        /**
-         * @example PROCESSED
-         * @enum {string}
-         */
-        DocumentStatus: "PROCESSING" | "PROCESSED" | "FAILED";
-        UploadDocumentsResponse: {
-            message: string;
-            count: number;
-            documents: components["schemas"]["QueuedDocument"][];
-        };
-        QueuedDocument: {
-            /** @example contrato.pdf */
-            filename: string;
-            format: components["schemas"]["DocumentFormat"];
-            /** @example 145020 */
-            sizeInBytes: number;
-            /** @example documents-bucket */
-            bucket: string;
-            /** @example documents/550e8400/contrato.pdf */
-            storageKey: string;
-            /**
-             * Format: uuid
-             * @example 550e8400-e29b-41d4-a716-446655440000
-             */
-            documentId: string;
-            /** @example 2026-12-20T22:00:00.000Z */
-            requestedAt: string;
-        };
+  schemas: {
+    ValidationError: {
+      message: string;
+      errors: {
+        [key: string]: string[];
+      };
     };
-    responses: never;
-    parameters: never;
-    requestBodies: never;
-    headers: never;
-    pathItems: never;
+    ListDocumentsResponse: {
+      count: number;
+      documents: components['schemas']['Document'][];
+    };
+    Document: {
+      /**
+       * Format: uuid
+       * @example 550e8400-e29b-41d4-a716-446655440000
+       */
+      id: string;
+      /** @example contrato.pdf */
+      filename: string;
+      format: components['schemas']['DocumentFormat'];
+      /** @example 145020 */
+      sizeInBytes: number;
+      /** @example documents-bucket */
+      bucket: string;
+      /** @example documents/550e8400/contrato.pdf */
+      storageKey: string;
+      /** @example thumbnails/550e8400.jpg */
+      thumbnailKey: string | null;
+      thumbnailUrl: string | null;
+      /** @example https:// */
+      fileUrl: string;
+      status: components['schemas']['DocumentStatus'];
+      /** @example 2026-12-20T22:00:00.000Z */
+      createdAt: string;
+    };
+    /**
+     * @example application/pdf
+     * @enum {string}
+     */
+    DocumentFormat:
+      | 'application/pdf'
+      | 'application/msword'
+      | 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+    /**
+     * @example PROCESSED
+     * @enum {string}
+     */
+    DocumentStatus: 'PROCESSING' | 'PROCESSED' | 'FAILED';
+    UploadDocumentsResponse: {
+      message: string;
+      count: number;
+      documents: components['schemas']['QueuedDocument'][];
+    };
+    QueuedDocument: {
+      /** @example contrato.pdf */
+      filename: string;
+      format: components['schemas']['DocumentFormat'];
+      /** @example 145020 */
+      sizeInBytes: number;
+      /** @example documents-bucket */
+      bucket: string;
+      /** @example documents/550e8400/contrato.pdf */
+      storageKey: string;
+      /**
+       * Format: uuid
+       * @example 550e8400-e29b-41d4-a716-446655440000
+       */
+      documentId: string;
+      /** @example 2026-12-20T22:00:00.000Z */
+      requestedAt: string;
+    };
+  };
+  responses: never;
+  parameters: never;
+  requestBodies: never;
+  headers: never;
+  pathItems: never;
 }
 export type $defs = Record<string, never>;
 export type operations = Record<string, never>;
