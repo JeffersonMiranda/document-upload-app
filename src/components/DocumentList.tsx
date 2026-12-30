@@ -19,6 +19,7 @@ export function DocumentList() {
             format={document.format}
             status={document.status as DocumentStatus}
             thumbnailLink={document.thumbnailUrl ?? ''}
+            fileUrl={document.fileUrl}
             onDeleteFileSuccessfully={refechDocuments}
           />
         );
