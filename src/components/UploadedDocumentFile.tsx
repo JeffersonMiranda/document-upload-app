@@ -46,8 +46,6 @@ export function UploadedDocumentFile({
   const { mutateAsync, isPending } = useDeleteDocuments();
   const canRetrieveFile = status === 'PROCESSED' && fileUrl.length > 0;
 
-  console.log('🚀 ~ UploadedDocumentFile ~ canRetrieveFile:', canRetrieveFile);
-
   async function onDeleteDocumentHandler() {
     try {
       await mutateAsync(documentId);
