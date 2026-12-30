@@ -21,12 +21,12 @@ export function UploadButton({
       type="button"
       disabled={isDisabled}
       aria-busy={isLoading}
-      className={`rounded-md bg-blue-700 px-5 py-2 font-semibold text-white hover:cursor-pointer disabled:opacity-60 ${className}`}
+      className={`rounded-md bg-blue-700 px-5 py-2 font-semibold text-white hover:cursor-pointer hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:opacity-60 motion-reduce:animate-none ${className}`}
     >
       {isLoading ? (
         <>
           <svg
-            className="mx-auto h-4 w-4 animate-spin"
+            className="mx-auto h-4 w-4 animate-spin motion-reduce:animate-none"
             viewBox="0 0 24 24"
             fill="none"
             aria-hidden="true"
