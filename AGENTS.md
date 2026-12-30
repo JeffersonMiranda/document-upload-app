@@ -14,7 +14,8 @@ Write repository content in English. Preserve API contracts, user content, and t
 - Keep audits and reviews read-only. Report the file, impact, and verification steps for each finding.
 - Preserve behavior during refactors. Reproduce bugs before fixing them. Discuss new dependencies and API changes first.
 - Run affected tests and relevant type, lint, and build checks. For layout changes, verify long filenames at 320 px, desktop width, and 200% zoom in a browser.
-- Report changes, results, and checks skipped. Separate existing failures from regressions.
+- After edits, prefer linting and formatting changed files only. Use `npm run lint:fix` before manual lint refactors. Do not reformat generated files such as `src/types/api.d.ts`.
+- Report changes, results, and checks skipped. Separate existing failures from regressions. Summarize lint and format results without pasting full tool logs.
 
 ## Subagent delegation
 

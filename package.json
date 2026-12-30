@@ -6,9 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "eslint .",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix --max-warnings 0",
+    "format": "prettier --write . --log-level warn",
+    "format:check": "prettier --check . --log-level warn",
     "preview": "vite preview",
     "generate:api": "openapi-typescript http://documents-api.execute-api.localhost.localstack.cloud:4566/local/doc -o src/types/api.d.ts",
     "typecheck": "tsc --noEmit",
