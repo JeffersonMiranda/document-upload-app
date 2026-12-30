@@ -21,7 +21,7 @@ export function UploadButton({
       type="button"
       disabled={isDisabled}
       aria-busy={isLoading}
-      className={`rounded-md bg-blue-700 px-5 py-2 font-semibold text-white hover:cursor-pointer hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:opacity-60 motion-reduce:animate-none ${className}`}
+      className={`cursor-pointer rounded-md bg-blue-700 px-5 py-2 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 enabled:hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
     >
       {isLoading ? (
         <>

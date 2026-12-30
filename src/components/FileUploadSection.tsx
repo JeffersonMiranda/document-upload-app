@@ -54,16 +54,16 @@ export function FileUploadSection() {
       {filesToUpload.length > 0 && (
         <>
           <section
-            className="mt-10 rounded-sm border border-slate-200/80 bg-[var(--surface)] p-3 text-left"
+            className="mt-10 rounded-sm border border-slate-200/80 bg-white p-3 text-left"
             aria-labelledby="selected-files-heading"
           >
             <h2
               id="selected-files-heading"
-              className="mb-4 text-left text-base font-semibold text-[var(--surface-text)] text-pretty"
+              className="mb-4 text-base font-semibold text-pretty text-slate-800"
             >
               Selected files ({filesToUpload.length})
               {invalidFileCount > 0 ? (
-                <span className="font-normal text-[var(--surface-muted)]">
+                <span className="font-normal text-slate-600">
                   {' '}
                   ·{' '}
                   {invalidFileCount === 1
@@ -104,7 +104,7 @@ export function FileUploadSection() {
               onClick={uploadButtonOnClick}
             />
             {invalidFileCount > 0 ? (
-              <p className="text-sm text-[var(--surface-muted)]">
+              <p className="text-sm text-slate-600">
                 Remove invalid files to upload.
               </p>
             ) : null}

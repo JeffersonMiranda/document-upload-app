@@ -35,16 +35,18 @@ export function UploadArea(props: UploadAreaProps) {
           props.ref.current = element;
         }
       }}
-      className={`flex h-50 w-full cursor-pointer flex-col items-center justify-center rounded-md border border-dashed border-[var(--surface-border)] bg-[var(--surface)] text-center text-[var(--surface-muted)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-border)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] ${props.className ?? ''}`}
+      className={`flex h-50 w-full cursor-pointer flex-col items-center justify-center rounded-md border border-dashed text-center transition-colors outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 ${
+        isDragActive
+          ? 'border-slate-400 bg-slate-50 text-slate-700'
+          : 'border-slate-200/80 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'
+      } ${props.className ?? ''}`}
     >
       <input {...getInputProps()} />
 
-      <p className="font-bold text-[var(--surface-text)]">Drag & drop files here</p>
+      <p className="font-bold text-slate-800">Drag & drop files here</p>
       <p className="font-light">or click to browse</p>
       <p className="font-light">PDF, DOC and DOCX are allowed</p>
-      <p className="font-light">
-        Up to 2&nbsp;MB
-      </p>
+      <p className="font-light">Up to 2&nbsp;MB</p>
 
       {<span> {isDragActive ? 'Drop the documents here…' : ''} </span>}
     </div>

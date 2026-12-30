@@ -28,38 +28,39 @@ export function SelectedFileUpload({
     <li
       ref={rowRef}
       tabIndex={isInvalid ? -1 : undefined}
-      className="flex min-w-0 items-center gap-2 rounded-sm px-2 py-2 text-left"
+      className="flex min-w-0 items-center gap-2 px-2 py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600"
       aria-invalid={isInvalid}
       aria-describedby={isInvalid ? errorId : undefined}
     >
       <span
-        className={`w-11 shrink-0 text-xs font-semibold tracking-wide ${
-          isInvalid ? 'text-[var(--accent)]' : 'text-[var(--surface-text)]'
+        className={`max-w-16 min-w-11 shrink-0 truncate text-xs font-semibold tracking-wide ${
+          isInvalid ? 'text-rose-600' : 'text-slate-800'
         }`}
+        title={formatLabel}
       >
         {formatLabel}
       </span>
 
       <span
-        className="min-w-0 flex-1 truncate text-sm font-medium text-[var(--surface-text)]"
+        className="min-w-0 flex-1 truncate text-sm font-medium text-slate-800"
         title={filename}
         translate="no"
       >
         {filename}
       </span>
 
-      <div className="flex min-w-0 shrink items-center gap-2 sm:gap-3">
+      <div className="flex min-w-0 items-center gap-2 sm:gap-3">
         {isInvalid ? (
           <span
             id={errorId}
-            className="max-w-[9.5rem] truncate rounded-sm border border-[color-mix(in_srgb,var(--accent)_30%,var(--surface-border))] bg-[var(--accent-bg)] px-2 py-0.5 text-xs font-medium text-rose-600 sm:max-w-xs"
+            className="max-w-[9.5rem] truncate rounded-sm border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-600 sm:max-w-xs"
             title={errorMessage}
           >
             {errorMessage}
           </span>
         ) : null}
 
-        <span className="shrink-0 text-xs font-medium text-[var(--surface-muted)] tabular-nums">
+        <span className="shrink-0 text-xs font-medium text-slate-600 tabular-nums">
           {prettyBytes(filesize)}
         </span>
 
