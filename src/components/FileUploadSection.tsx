@@ -19,14 +19,14 @@ export function FileUploadSection() {
     <>
       <UploadArea
         ref={uploadAreaRef}
-        className="m-auto mt-10 w-full max-w-80"
+        className="mt-10 w-full"
         onSelectHandler={addPendingFiles}
       />
 
       {filesToUpload.length > 0 && (
         <>
-          <div className="mt-10 rounded-sm bg-white p-2">
-            <div className="mb-5 font-semibold">
+          <div className="mt-10 rounded-sm bg-white p-2 text-left">
+            <div className="mb-5 font-semibold text-left">
               Selected files ({filesToUpload.length})
             </div>
 

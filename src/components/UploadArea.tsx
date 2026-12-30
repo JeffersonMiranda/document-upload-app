@@ -35,7 +35,7 @@ export function UploadArea(props: UploadAreaProps) {
           props.ref.current = element;
         }
       }}
-      className={`flex h-50 w-full max-w-80 cursor-pointer flex-col items-center justify-center rounded-md border border-dashed bg-white text-center ${props.className}`}
+      className={`flex h-50 w-full cursor-pointer flex-col items-center justify-center rounded-md border border-dashed bg-white text-center ${props.className ?? ''}`}
     >
       <input {...getInputProps()} />
 
