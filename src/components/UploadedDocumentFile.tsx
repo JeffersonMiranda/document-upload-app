@@ -18,8 +18,12 @@ type UploadedDocumentFileProps = ComponentProps<'div'> & {
   format: DocumentFormat;
   status: DocumentStatus;
   thumbnailLink: string;
+  fileUrl: string;
   onDeleteFileSuccessfully: () => void;
 };
+
+const actionControlClassName =
+  'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600';
 
 const STATUS_CLASS: Record<DocumentStatus, string> = {
   PROCESSING: 'bg-amber-500 text-white',
@@ -34,6 +38,7 @@ export function UploadedDocumentFile({
   format,
   status,
   thumbnailLink,
+  fileUrl,
   className,
   onDeleteFileSuccessfully,
   ...props
@@ -71,7 +76,12 @@ export function UploadedDocumentFile({
         />
       </div>
 
-      {/* <div>[{filename}]</div> */}
+      <p
+        className="mt-2 w-full truncate text-left text-sm font-semibold text-slate-800"
+        title={filename}
+      >
+        {filename}
+      </p>
 
       <div className="mt-2.5 flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 truncate text-xs font-medium text-slate-600">
@@ -88,17 +98,26 @@ export function UploadedDocumentFile({
       </div>
 
       <div className="mt-3 flex justify-between">
-        <div role="button" className="cursor-pointer">
+        <a
+          href={fileUrl}
+          download={filename}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Download ${filename}`}
+          className={actionControlClassName}
+        >
           <DownloadFileIcon />
-        </div>
+        </a>
 
-        <div
-          role="button"
-          className={`cursor-pointer ${isPending ? 'animate-spin' : ''}`}
+        <button
+          type="button"
+          aria-label={`Delete ${filename}`}
+          disabled={isPending}
+          className={`${actionControlClassName} text-slate-700 disabled:cursor-not-allowed disabled:opacity-60 ${isPending ? 'animate-spin' : ''}`}
           onClick={onDeleteDocumentHandler}
         >
           <TrashIcon />
-        </div>
+        </button>
       </div>
     </div>
   );
