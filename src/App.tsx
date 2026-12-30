@@ -2,7 +2,7 @@ import { DocumentList } from './components/DocumentList';
 import { FileUploadSection } from './components/FileUploadSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { ProcessingDocumentsProvider } from './hooks/useProcessingDocuments';
+import { ProcessingDocumentsProvider } from './hooks/ProcessingDocumentsProvider';
 
 export default function App() {
   return (

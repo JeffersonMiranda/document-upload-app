@@ -1,9 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { useGetDocuments } from '../hooks/useGetDocuments';
-import {
-  isProcessingDocumentTimedOut,
-  useProcessingDocuments,
-} from '../hooks/useProcessingDocuments';
+import { isProcessingDocumentTimedOut } from '../hooks/processingDocumentsShared';
+import { useProcessingDocuments } from '../hooks/useProcessingDocuments';
 import {
   UploadedDocumentFile,
   type DocumentStatus,
@@ -16,7 +14,7 @@ export function DocumentList() {
 
   const persistedDocuments = data ?? [];
   const persistedDocumentIds = useMemo(
-    () => new Set(persistedDocuments.map((document) => document.id)),
+    () => new Set((data ?? []).map((document) => document.id)),
     [data]
   );
 
