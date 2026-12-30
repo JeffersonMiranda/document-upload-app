@@ -1,10 +1,11 @@
 'use client';
 
-import { type ComponentProps, useCallback } from 'react';
+import { type ComponentProps, type Ref, useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
 
 type UploadAreaProps = ComponentProps<'div'> & {
   onSelectHandler: (files: File[]) => void;
+  ref?: Ref<HTMLDivElement>;
 };
 
 export function UploadArea(props: UploadAreaProps) {
@@ -16,10 +17,24 @@ export function UploadArea(props: UploadAreaProps) {
   );
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop });
+  const { ref: dropzoneRef, ...rootProps } = getRootProps();
 
   return (
     <div
-      {...getRootProps()}
+      {...rootProps}
+      ref={(element) => {
+        if (typeof dropzoneRef === 'function') {
+          dropzoneRef(element);
+        } else if (dropzoneRef) {
+          dropzoneRef.current = element;
+        }
+
+        if (typeof props.ref === 'function') {
+          props.ref(element);
+        } else if (props.ref) {
+          props.ref.current = element;
+        }
+      }}
       className={`flex h-50 w-200 cursor-pointer flex-col items-center justify-center rounded-md border border-dashed bg-white text-center ${props.className}`}
     >
       <input {...getInputProps()} />

@@ -1,16 +1,19 @@
-import type { ButtonHTMLAttributes } from 'react';
+import type { ButtonHTMLAttributes, Ref } from 'react';
 
 interface CloseButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   label?: string;
+  ref?: Ref<HTMLButtonElement>;
 }
 
 export function CloseButton({
   label = 'Close',
   className = '',
+  ref,
   ...props
 }: CloseButtonProps) {
   return (
     <button
+      ref={ref}
       type="button"
       aria-label={label}
       className={`inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-red-600 transition-colors hover:bg-red-50 hover:text-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 ${className}`}

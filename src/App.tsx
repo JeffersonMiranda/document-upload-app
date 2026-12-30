@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import {
   useUploadDocuments,
   type UploadErrorResponse,
@@ -19,17 +19,25 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { toast } from 'sonner';
 
+type PendingFile = {
+  id: string;
+  file: File;
+};
+
 type SelectedFileUploadProps = {
   format: DocumentFormat;
   filename: string;
   filesize: number;
   onRemove: () => void;
+  closeButtonRef: (element: HTMLButtonElement | null) => void;
 };
 
 function SelectedFileUpload({
   format,
   filename,
   filesize,
+  onRemove,
+  closeButtonRef,
 }: SelectedFileUploadProps) {
   return (
     <div className="flex justify-between">
@@ -41,7 +49,7 @@ function SelectedFileUpload({
       <div className="flex items-center gap-x-3">
         <div> {prettyBytes(filesize)}</div>
         <div>
-          <CloseButton />
+          <CloseButton ref={closeButtonRef} onClick={onRemove} />
         </div>
       </div>
     </div>
@@ -49,15 +57,61 @@ function SelectedFileUpload({
 }
 
 export default function App() {
-  const [filesToUpload, setFilesToUpload] = useState<File[]>([]);
+  const [filesToUpload, setFilesToUpload] = useState<PendingFile[]>([]);
+  const uploadAreaRef = useRef<HTMLDivElement>(null);
+  const closeButtonRefs = useRef(new Map<string, HTMLButtonElement>());
+  const pendingFocusTargetRef = useRef<string | 'upload-area' | null>(null);
 
   const { data, refetch: refechDocuments } = useGetDocuments();
 
   const { mutateAsync, isPending } = useUploadDocuments();
 
+  useLayoutEffect(() => {
+    const focusTarget = pendingFocusTargetRef.current;
+
+    if (!focusTarget) {
+      return;
+    }
+
+    pendingFocusTargetRef.current = null;
+
+    if (focusTarget === 'upload-area') {
+      uploadAreaRef.current?.focus();
+      return;
+    }
+
+    closeButtonRefs.current.get(focusTarget)?.focus();
+  }, [filesToUpload]);
+
+  function setCloseButtonRef(
+    pendingFileId: string,
+    element: HTMLButtonElement | null
+  ) {
+    if (element) {
+      closeButtonRefs.current.set(pendingFileId, element);
+      return;
+    }
+
+    closeButtonRefs.current.delete(pendingFileId);
+  }
+
+  function removePendingFile(pendingFileId: string) {
+    const removedIndex = filesToUpload.findIndex(
+      (pendingFile) => pendingFile.id === pendingFileId
+    );
+    const remainingFiles = filesToUpload.filter(
+      (pendingFile) => pendingFile.id !== pendingFileId
+    );
+    const nextFocusFile =
+      remainingFiles[removedIndex] ?? remainingFiles[removedIndex - 1];
+
+    pendingFocusTargetRef.current = nextFocusFile?.id ?? 'upload-area';
+    setFilesToUpload(remainingFiles);
+  }
+
   async function uploadButtonOnClick() {
     try {
-      await mutateAsync(filesToUpload);
+      await mutateAsync(filesToUpload.map((pendingFile) => pendingFile.file));
 
       toast.success('File(s) uploaded successfully!');
 
@@ -84,11 +138,15 @@ export default function App() {
       <main className="mx-auto flex w-full flex-1 flex-col items-center justify-between bg-gray-100 px-16">
         <div className="content-container">
           <UploadArea
+            ref={uploadAreaRef}
             className="m-auto mt-10 w-80"
             onSelectHandler={(newFiles) => {
               setFilesToUpload((existingFiles) => [
                 ...existingFiles,
-                ...newFiles,
+                ...newFiles.map((file) => ({
+                  id: crypto.randomUUID(),
+                  file,
+                })),
               ]);
             }}
           />
@@ -100,14 +158,19 @@ export default function App() {
                   Selected files ({filesToUpload.length})
                 </div>
 
-                {filesToUpload.map((file) => {
+                {filesToUpload.map((pendingFile) => {
                   return (
                     <SelectedFileUpload
-                      key={file.name}
-                      format={file.type as DocumentFormat}
-                      filename={file.name}
-                      filesize={file.size}
-                      onRemove={() => {}}
+                      key={pendingFile.id}
+                      format={pendingFile.file.type as DocumentFormat}
+                      filename={pendingFile.file.name}
+                      filesize={pendingFile.file.size}
+                      closeButtonRef={(element) => {
+                        setCloseButtonRef(pendingFile.id, element);
+                      }}
+                      onRemove={() => {
+                        removePendingFile(pendingFile.id);
+                      }}
                     />
                   );
                 })}
