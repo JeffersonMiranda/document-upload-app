@@ -111,7 +111,7 @@ export function UploadedDocumentFile({
 
   return (
     <div className={cardClassName} {...props}>
-      <div className="flex h-28 w-full items-center justify-center overflow-hidden rounded-sm bg-slate-100">
+      <div className="flex h-40 w-full items-center justify-center overflow-hidden rounded-sm bg-slate-100 sm:h-28">
         {isUnconfirmed ? (
           <div className="flex flex-col items-center gap-2 text-amber-700">
             <svg
