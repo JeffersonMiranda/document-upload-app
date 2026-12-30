@@ -101,6 +101,8 @@ export function UploadedDocumentFile({
         <a
           href={fileUrl}
           download={filename}
+          target="_blank"
+          rel="noopener noreferrer"
           aria-label={`Download ${filename}`}
           className={actionControlClassName}
         >
