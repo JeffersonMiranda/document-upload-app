@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react';
-import { formatMapper, statusMapper } from '../helpers';
+import { formatMapper, statusMapper } from '../lib/helpers';
 import FallbackImage from './../assets/fallback-image.png';
 import prettyBytes from 'pretty-bytes';
 import type { components } from '../types/api';
