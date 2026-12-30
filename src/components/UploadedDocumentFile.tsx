@@ -1,4 +1,5 @@
-import type { ComponentProps } from 'react';
+import { useId, useRef, useState, type ComponentProps } from 'react';
+import axios from 'axios';
 import { formatMapper, statusMapper } from '../lib/helpers';
 import FallbackImage from './../assets/fallback-image.png';
 import prettyBytes from 'pretty-bytes';
@@ -32,6 +33,35 @@ const STATUS_CLASS: Record<DocumentStatus, string> = {
   FAILED: 'bg-rose-600 text-white',
 };
 
+const DELETE_CONNECTION_ERROR_MESSAGE =
+  "Couldn't delete this file. Check your connection and try again.";
+const DELETE_NOT_FOUND_ERROR_MESSAGE =
+  'This file is no longer available. Refresh the list.';
+const DELETE_GENERIC_ERROR_MESSAGE =
+  "Couldn't delete this file. Please try again.";
+
+function getDeleteErrorMessage(error: unknown): string {
+  if (axios.isAxiosError<components['schemas']['ValidationError']>(error)) {
+    if (error.response?.status === 404) {
+      return error.response.data?.message ?? DELETE_NOT_FOUND_ERROR_MESSAGE;
+    }
+
+    if (error.response === undefined) {
+      return DELETE_CONNECTION_ERROR_MESSAGE;
+    }
+
+    const apiMessage = error.response.data?.message;
+
+    if (typeof apiMessage === 'string' && apiMessage.length > 0) {
+      return apiMessage;
+    }
+
+    return DELETE_GENERIC_ERROR_MESSAGE;
+  }
+
+  return DELETE_GENERIC_ERROR_MESSAGE;
+}
+
 export function UploadedDocumentFile({
   documentId,
   filename,
@@ -45,11 +75,23 @@ export function UploadedDocumentFile({
   className,
   ...props
 }: UploadedDocumentFileProps) {
+  const deleteErrorId = useId();
   const { mutateAsync, isPending } = useDeleteDocuments();
+  const deleteRequestInFlightRef = useRef(false);
+  const [deleteErrorMessage, setDeleteErrorMessage] = useState<string | null>(
+    null
+  );
   const canRetrieveFile = status === 'PROCESSED' && fileUrl.length > 0;
   const canDeleteDocument = !isUnconfirmed && status !== 'PROCESSING';
 
   async function onDeleteDocumentHandler() {
+    if (deleteRequestInFlightRef.current || isPending) {
+      return;
+    }
+
+    deleteRequestInFlightRef.current = true;
+    setDeleteErrorMessage(null);
+
     try {
       await mutateAsync(documentId);
 
@@ -57,7 +99,9 @@ export function UploadedDocumentFile({
     } catch (error) {
       console.error(error);
 
-      toast.error(error as string);
+      setDeleteErrorMessage(getDeleteErrorMessage(error));
+    } finally {
+      deleteRequestInFlightRef.current = false;
     }
   }
 
@@ -133,6 +177,16 @@ export function UploadedDocumentFile({
         </p>
       ) : null}
 
+      {deleteErrorMessage ? (
+        <p
+          id={deleteErrorId}
+          role="alert"
+          className="mt-2 rounded-sm border border-rose-200 bg-rose-50 px-2 py-1.5 text-left text-xs text-rose-800"
+        >
+          {deleteErrorMessage}
+        </p>
+      ) : null}
+
       <div className="mt-3 flex justify-between">
         {canRetrieveFile ? (
           <a
@@ -158,6 +212,9 @@ export function UploadedDocumentFile({
         <button
           type="button"
           aria-label={`Delete ${filename}`}
+          aria-describedby={
+            deleteErrorMessage !== null ? deleteErrorId : undefined
+          }
           disabled={!canDeleteDocument || isPending}
           className={`${actionControlClassName} text-slate-700 disabled:cursor-not-allowed disabled:opacity-60 ${isPending ? 'animate-spin' : ''}`}
           onClick={onDeleteDocumentHandler}
