@@ -72,9 +72,10 @@ export function UploadedDocumentFile({
   fileUrl,
   isUnconfirmed = false,
   confirmationTimedOut = false,
-  className,
+  className: _className,
   ...props
 }: UploadedDocumentFileProps) {
+  void _className;
   const deleteErrorId = useId();
   const { mutateAsync, isPending } = useDeleteDocuments();
   const deleteRequestInFlightRef = useRef(false);

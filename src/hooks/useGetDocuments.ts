@@ -4,8 +4,8 @@ import type { components } from '../types/api';
 import {
   DOCUMENT_POLL_INTERVAL_MS,
   shouldPollForProcessingDocuments,
-  useProcessingDocuments,
-} from './useProcessingDocuments';
+} from './processingDocumentsShared';
+import { useProcessingDocuments } from './useProcessingDocuments';
 
 const DOCUMENTS_ENDPOINT = `${import.meta.env.VITE_API_URL}/documents`;
 

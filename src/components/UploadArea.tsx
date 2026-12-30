@@ -8,38 +8,46 @@ type UploadAreaProps = ComponentProps<'div'> & {
   ref?: Ref<HTMLDivElement>;
 };
 
-export function UploadArea(props: UploadAreaProps) {
+function assignRef<T>(ref: Ref<T> | undefined, value: T | null) {
+  if (typeof ref === 'function') {
+    ref(value);
+  } else if (ref) {
+    ref.current = value;
+  }
+}
+
+export function UploadArea({
+  onSelectHandler,
+  ref: forwardedRef,
+  className,
+}: UploadAreaProps) {
   const onDrop = useCallback(
     (acceptedFiles: File[]) => {
-      props.onSelectHandler(acceptedFiles);
+      onSelectHandler(acceptedFiles);
     },
-    [props.onSelectHandler]
+    [onSelectHandler]
   );
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop });
   const { ref: dropzoneRef, ...rootProps } = getRootProps();
 
+  const setRootRef = useCallback(
+    (element: HTMLDivElement | null) => {
+      assignRef(dropzoneRef, element);
+      assignRef(forwardedRef, element);
+    },
+    [dropzoneRef, forwardedRef]
+  );
+
   return (
     <div
       {...rootProps}
-      ref={(element) => {
-        if (typeof dropzoneRef === 'function') {
-          dropzoneRef(element);
-        } else if (dropzoneRef) {
-          dropzoneRef.current = element;
-        }
-
-        if (typeof props.ref === 'function') {
-          props.ref(element);
-        } else if (props.ref) {
-          props.ref.current = element;
-        }
-      }}
+      ref={setRootRef}
       className={`flex h-50 w-full cursor-pointer flex-col items-center justify-center rounded-md border border-dashed text-center transition-colors outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 ${
         isDragActive
           ? 'border-slate-400 bg-slate-50 text-slate-700'
           : 'border-slate-200/80 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'
-      } ${props.className ?? ''}`}
+      } ${className ?? ''}`}
     >
       <input {...getInputProps()} />
 
