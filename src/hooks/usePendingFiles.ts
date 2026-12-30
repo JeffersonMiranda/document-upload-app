@@ -1,10 +1,9 @@
 import axios from 'axios';
-import { useQueryClient } from '@tanstack/react-query';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { inspectUploadFile } from '../lib/helpers';
 import type { DocumentFormat } from '../components/UploadedDocumentFile';
-import { documentsQueryKey } from './useGetDocuments';
+import { useProcessingDocuments } from './useProcessingDocuments';
 import {
   useUploadDocuments,
   type UploadErrorResponse,
@@ -18,7 +17,9 @@ export type PendingFile = {
   errorMessage: string | null;
 };
 
-function isUploadablePendingFile(pendingFile: PendingFile): pendingFile is PendingFile & {
+function isUploadablePendingFile(
+  pendingFile: PendingFile
+): pendingFile is PendingFile & {
   format: DocumentFormat;
   errorMessage: null;
 } {
@@ -32,7 +33,7 @@ export function usePendingFiles() {
   const rowRefs = useRef(new Map<string, HTMLLIElement>());
   const pendingFocusTargetRef = useRef<string | 'upload-area' | null>(null);
 
-  const queryClient = useQueryClient();
+  const { addProcessingDocuments } = useProcessingDocuments();
   const { mutateAsync, isPending } = useUploadDocuments();
 
   const invalidFileCount = filesToUpload.filter(
@@ -95,7 +96,10 @@ export function usePendingFiles() {
       };
     });
 
-    setFilesToUpload((existingFiles) => [...existingFiles, ...nextPendingFiles]);
+    setFilesToUpload((existingFiles) => [
+      ...existingFiles,
+      ...nextPendingFiles,
+    ]);
   }
 
   function removePendingFile(pendingFileId: string) {
@@ -136,11 +140,13 @@ export function usePendingFiles() {
     );
 
     try {
-      await mutateAsync(uploadBatch.map((pendingFile) => pendingFile.file));
+      const uploadResponse = await mutateAsync(
+        uploadBatch.map((pendingFile) => pendingFile.file)
+      );
+
+      addProcessingDocuments(uploadResponse.documents);
 
       toast.success('File(s) uploaded successfully!');
-
-      void queryClient.refetchQueries({ queryKey: documentsQueryKey });
 
       setFilesToUpload((currentFiles) =>
         currentFiles.filter(
