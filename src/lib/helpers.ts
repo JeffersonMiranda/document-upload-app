@@ -1,7 +1,7 @@
 import type {
   DocumentFormat,
   DocumentStatus,
-} from './components/UploadedDocumentFile';
+} from '../components/UploadedDocumentFile';
 
 const FORMAT_MAP: Record<DocumentFormat, string> = {
   'application/pdf': 'PDF',
